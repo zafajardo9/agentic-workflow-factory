@@ -2,6 +2,6 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "harness-factory",
   "displayName": "Harness Factory",
-  "version": "0.4.0",
-  "description": "Human-approved software specs, implementation workflows, focused reviews, user-facing QA, GitHub issues for failures, and a durable project brain."
+  "version": "0.7.0",
+  "description": "Human-approved software specs, implementation workflows, focused reviews, user-facing QA, GitHub issues for failures, a durable project brain, and frontend design documents."
 }

@@ -12,7 +12,7 @@
 #   harness-brain.sh path                     print the brain path
 #   harness-brain.sh add --type T --statement S [--title T] [--scope S] [--confidence c] [--status s] [--tags a,b] [--refs ...] [--source ...] [--evidence E] [--supersedes ID] [--derived-from ID,...] [--body-file F] [--id ID] [--force]
 #                                             add one entry (exit 2 when the id already exists)
-#   harness-brain.sh update <id> [--status s] [--confidence c] [--scope S] [--tags a,b] [--derived-from ID,...] [--note "text"]
+#   harness-brain.sh update <id> [--status s] [--confidence c] [--scope S] [--tags a,b] [--refs ...] [--derived-from ID,...] [--note "text"]
 #   harness-brain.sh supersede <old-id> <new-id>
 #   harness-brain.sh list [--type T] [--status s] [--scope S]
 #   harness-brain.sh search "<query>"         find entries by text
@@ -335,6 +335,7 @@ cmd_update() {
       --confidence) case ${2:-} in high|medium|low) ;; *) err "update: confidence must be high, medium, or low"; return 64 ;; esac; set_field "$file" confidence "${2:-}"; changed=1; shift 2 ;;
       --scope) set_field "$file" scope "${2:-}"; changed=1; shift 2 ;;
       --tags) set_field "$file" tags "${2:-}"; changed=1; shift 2 ;;
+      --refs) set_field "$file" refs "${2:-}"; changed=1; shift 2 ;;
       --derived-from) set_field "$file" derived_from "${2:-}"; changed=1; shift 2 ;;
       --note) note=${2:-}; shift 2 ;;
       *) err "update: unknown argument $1"; return 64 ;;
