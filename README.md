@@ -21,6 +21,18 @@ Start with spec or bug intake. Approve that revision, call workflow, approve the
 
 For example, invoke `harness-spec` with “Let customers retry a failed submission without losing their input.” Then invoke `harness-review` with “Review the acceptance criteria for retry and duplicate submissions.” Explicitly approve the spec fingerprint presented when ready. Default work-item files live under `.harness/<task-slug>/` in the project you are working on. The two human approval gates apply to the exact spec and workflow revisions.
 
+## Starting a new product
+
+Open the target project and invoke `harness-spec` with the first flow you want to build. For example, use this prompt in a project with no application code.
+
+> Start a new product with a public site, a signed-in dashboard, and an API. The first flow is to open the site, sign in, and save a task from the dashboard. I want one command from the project root to start all three services. Document the prerequisites and the URLs I can open or check from the terminal.
+
+For this kind of product, the default is a pnpm workspace with Turbo, separate `apps/site`, `apps/web`, and `apps/api` directories, and one backend for business rules and access control. The spec adapts the layout to the product's needs and adds optional packages when requirements call for them. [Project Architecture Guide](PROJECT_ARCHITECTURE_GUIDE.md)
+
+1. **Spec.** Review the initial architecture and first end-to-end flow. Confirm the root development command, such as `pnpm dev`, the required environment setup, and the expected URLs or health endpoints. The spec also defines root build and check commands and, when deployment is in scope, the release entry point and checks for the deployed routes. Approve the spec revision.
+2. **Design and workflow.** Run `harness-design` for user-facing surfaces, then `harness-workflow` to plan the scaffold and record how to verify the commands from a clean checkout. Approve the workflow revision.
+3. **Execute and verify.** Run `harness-execute` to create the scaffold and run the approved implementation checks. Run `harness-qa` to verify the user-facing flow.
+
 ## GitHub issues
 
 With the GitHub CLI installed and authenticated, `harness-bug` and `harness-qa` file issues in the target project's repository so the work is visible to everyone. Each issue carries a `harness:bug` or `harness:qa` label, the evidence and work-item links, and a stable `Harness-Dedupe` marker, so a repeat run updates the existing issue instead of opening another. Point `harness-spec` at an issue number or URL to start the cycle from it, for example `/harness-spec #42`; the spec stage labels the issue `harness:spec` and comments the draft. Later stages add a one-line status comment to a linked issue.
@@ -188,5 +200,7 @@ For workspace-only discovery, use the Skills CLI or copy the ten skill directori
 ## Maintain the plugin
 
 Edit `skills/<name>/SKILL.md` or its references. For shared rules, edit the root `HARNESS.md`, run `node scripts/sync-harness.mjs`, and commit the generated copies. Edit the root `harness-graph.sh`, `harness-graph.mjs`, `harness-issue.sh`, and `harness-brain.sh`; the sync script copies all four into each skill's `scripts/` directory so each skill still works when installed individually. Edit the root `design-template.md`; the sync script copies it into `harness-workflow` and `harness-design`. The GUI graph server lives in `scripts/graphify-mcp.mjs` and is referenced by `.claude-plugin/plugin.json` and the portable `mcp.json`. For a release, bump the version in the root manifest and all three host manifests together, then commit and push. The marketplace files point to the same checkout.
+
+Edit the root `PROJECT_ARCHITECTURE_GUIDE.md` to change the new-product baseline. Run `node scripts/sync-harness.mjs` to refresh the copy bundled with `harness-spec`.
 
 For local packaging checks, run `claude plugin validate .`, `codex plugin marketplace list` from the checkout, and `agy plugin validate .` where those tools are installed. After installation, try a spec in a disposable project. Confirm that it stops at approval, review produces findings without editing the spec, and execute cannot start when an approved artifact has been edited since approval.
